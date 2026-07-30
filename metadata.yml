@@ -1,0 +1,36 @@
+Categories:
+  - Sports & Health
+License: MIT
+SourceCode: https://github.com/anon/gym-tracker
+IssueTracker: https://github.com/anon/gym-tracker/issues
+
+AutoName: Gym Tracker
+Summary: Log weightlifting sessions and track progression
+Description: |
+  Log your gym workouts by session date. Track exercises
+  with weight, reps, and sets. View progression charts
+  showing your strength gains over time. 100% offline.
+  No ads, no tracking, no accounts required.
+
+RepoType: git
+Repo: https://github.com/anon/gym-tracker
+
+Builds:
+  - versionName: '1.0.0'
+    versionCode: 1
+    commit: v1.0.0
+    subdir: .
+    gradle:
+      - yes
+    prebuild:
+      - export NVM_DIR="$$HOME$$/.nvm" && . "$$HOME$$/.nvm/nvm.sh" && nvm install 22
+      - npm ci
+      - npx expo prebuild --platform android
+    build:
+      - cd android && ./gradlew assembleRelease
+
+AntiFeatures: None
+AutoUpdateMode: Version
+UpdateCheckMode: Tags
+CurrentVersion: 1.0.0
+CurrentVersionCode: 1
