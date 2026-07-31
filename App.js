@@ -76,9 +76,8 @@ export default function App() {
   const [screen, setScreen] = useState('home');
   const [sessions, setSessions] = useState([]);
   const [selectedSessionId, setSelectedSessionId] = useState(null);
-  const [isDarkMode, setIsDarkMode] = useState(true);
+  const [isDarkMode, setIsDarkMode] = useState(false);
 
-  // Add session form state
   const [sessionDate, setSessionDate] = useState(todayString());
   const [sessionNotes, setSessionNotes] = useState('');
   const [exercises, setExercises] = useState([]);
@@ -86,8 +85,8 @@ export default function App() {
   const [currentSets, setCurrentSets] = useState([]);
   const [currentWeight, setCurrentWeight] = useState('');
   const [currentReps, setCurrentReps] = useState('');
+  const [currentSetCount, setCurrentSetCount] = useState('');
 
-  // Progress screen state
   const [progressExercise, setProgressExercise] = useState(null);
 
   const colors = isDarkMode ? THEME.dark : THEME.light;
@@ -133,20 +132,24 @@ export default function App() {
     setCurrentSets([]);
     setCurrentWeight('');
     setCurrentReps('');
+    setCurrentSetCount('');
   };
 
   const addSetToCurrentExercise = () => {
     if (!currentWeight || !currentReps) return;
-    setCurrentSets([
-      ...currentSets,
-      {
-        id: Date.now().toString(),
+    const count = parseInt(currentSetCount, 10) || 1;
+    const newSets = [];
+    for (let i = 0; i < count; i++) {
+      newSets.push({
+        id: Date.now().toString() + '_' + i,
         weight: parseFloat(currentWeight),
         reps: parseInt(currentReps, 10),
-      },
-    ]);
+      });
+    }
+    setCurrentSets([...currentSets, ...newSets]);
     setCurrentWeight('');
     setCurrentReps('');
+    setCurrentSetCount('');
   };
 
   const removeCurrentSet = (id) => {
@@ -212,7 +215,6 @@ export default function App() {
     };
   };
 
-  // --- Home Screen ---
   const renderHome = () => (
     <View style={[s.flex, { backgroundColor: colors.bg }]}>
       <View style={s.headerRow}>
@@ -258,11 +260,11 @@ export default function App() {
     </View>
   );
 
-  // --- Add Session Screen ---
   const renderAddSession = () => (
     <KeyboardAvoidingView
-      behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
+      behavior={Platform.OS === 'ios' ? 'padding' : undefined}
       style={[s.flex, { backgroundColor: colors.bg }]}
+      keyboardVerticalOffset={Platform.OS === 'ios' ? 0 : 0}
     >
       <ScrollView contentContainerStyle={s.scroll} keyboardShouldPersistTaps="handled">
         <Text style={[s.header, { color: colors.text }]}>New Session</Text>
@@ -274,16 +276,6 @@ export default function App() {
           onChangeText={setSessionDate}
           placeholder="2026-07-30"
           placeholderTextColor={colors.subText}
-        />
-
-        <Text style={[s.label, { color: colors.label }]}>Notes</Text>
-        <TextInput
-          style={[s.input, s.notesInput, { backgroundColor: colors.inputBg, borderColor: colors.inputBorder, color: colors.text }]}
-          value={sessionNotes}
-          onChangeText={setSessionNotes}
-          placeholder="How did it feel?"
-          placeholderTextColor={colors.subText}
-          multiline
         />
 
         <Text style={[s.subHeader, { color: colors.text }]}>Exercises</Text>
@@ -320,6 +312,15 @@ export default function App() {
           <View style={s.inlineRow}>
             <TextInput
               style={[s.input, s.smallInput, { backgroundColor: colors.inputBg, borderColor: colors.inputBorder, color: colors.text }]}
+              value={currentSetCount}
+              onChangeText={setCurrentSetCount}
+              placeholder="sets"
+              placeholderTextColor={colors.subText}
+              keyboardType="numeric"
+            />
+            <Text style={[s.x, { color: colors.text }]}>×</Text>
+            <TextInput
+              style={[s.input, s.smallInput, { backgroundColor: colors.inputBg, borderColor: colors.inputBorder, color: colors.text }]}
               value={currentWeight}
               onChangeText={setCurrentWeight}
               placeholder="kg"
@@ -336,7 +337,7 @@ export default function App() {
               keyboardType="numeric"
             />
             <View style={s.inlineButton}>
-              <Button title="Add Set" onPress={addSetToCurrentExercise} />
+              <Button title="Add" onPress={addSetToCurrentExercise} />
             </View>
           </View>
 
@@ -349,6 +350,16 @@ export default function App() {
           </View>
         </View>
 
+        <Text style={[s.label, { color: colors.label }]}>Notes</Text>
+        <TextInput
+          style={[s.input, s.notesInput, { backgroundColor: colors.inputBg, borderColor: colors.inputBorder, color: colors.text }]}
+          value={sessionNotes}
+          onChangeText={setSessionNotes}
+          placeholder="How did it feel?"
+          placeholderTextColor={colors.subText}
+          multiline
+        />
+
         <View style={s.buttonRow}>
           <Button title="Cancel" onPress={() => { resetAddForm(); setScreen('home'); }} color="#888" />
           <View style={{ width: 12 }} />
@@ -358,7 +369,6 @@ export default function App() {
     </KeyboardAvoidingView>
   );
 
-  // --- Session Detail Screen ---
   const renderSessionDetail = () => {
     if (!selectedSession) return null;
     return (
@@ -386,7 +396,6 @@ export default function App() {
     );
   };
 
-  // --- Progress Screen ---
   const renderProgress = () => {
     if (!progressExercise) {
       return (
@@ -490,9 +499,9 @@ const s = StyleSheet.create({
     paddingHorizontal: 16,
   },
   scroll: {
-    flex: 1,
+    flexGrow: 1,
     paddingHorizontal: 16,
-    paddingBottom: 40,
+    paddingBottom: 80,
   },
   headerRow: {
     flexDirection: 'row',
@@ -532,6 +541,7 @@ const s = StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'center',
     marginBottom: 12,
+    marginTop: 12,
   },
   list: {
     paddingBottom: 40,
@@ -593,6 +603,7 @@ const s = StyleSheet.create({
   smallInput: {
     flex: 1,
     marginBottom: 0,
+    minWidth: 55,
   },
   x: {
     fontSize: 18,

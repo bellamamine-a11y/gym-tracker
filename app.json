@@ -28,6 +28,7 @@
     },
     "owner": "anonnotanon-lab",
     "plugins": [
+      "./plugins/withAndroidSoftInputMode.js",
       [
         "expo-build-properties",
         {
