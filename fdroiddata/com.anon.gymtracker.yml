@@ -6,17 +6,11 @@ SourceCode: https://github.com/bellamamine-a11y/gym-tracker
 IssueTracker: https://github.com/bellamamine-a11y/gym-tracker/issues
 
 AutoName: Gym Tracker
-Summary: Minimal workout log
-Description: |
-  Simple offline gym tracker. Log each exercise with
-  sets, weight, and reps. See strength progress over
-  time with charts.
-
-  No ads. No sign-up. No cloud. Everything stored
-  locally on your device. Dark and light mode.
-
 RepoType: git
 Repo: https://github.com/bellamamine-a11y/gym-tracker
+Binaries: https://github.com/bellamamine-a11y/gym-tracker/releases
+
+AllowedAPKSigningKeys: 0a46006d760b303796d6c06a5306bfe765413108c33691ff4a736a50782f8c3c
 
 Builds:
   - versionName: "1.1.0"
