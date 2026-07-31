@@ -1,0 +1,10 @@
+Simple offline gym tracker. Log each exercise with sets, weight, and reps. See strength progress over time with charts.
+
+No ads. No sign-up. No cloud. Everything stored locally on your device.
+
+Features:
+- Log exercises with sets x weight x reps
+- Add multiple set combinations per exercise
+- Track strength progress with charts
+- Dark and light mode
+- All data stored locally
